@@ -18,5 +18,9 @@ let package = Package(
     ],
     targets: [
         .target(name: "SceneReconstructionMappingKit"),
+        .testTarget(
+            name: "SceneReconstructionMappingKitTests",
+            dependencies: ["SceneReconstructionMappingKit"]
+        ),
     ]
 )
