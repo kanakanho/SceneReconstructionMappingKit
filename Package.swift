@@ -15,9 +15,18 @@ let package = Package(
             name: "SceneReconstructionMappingKit",
             targets: ["SceneReconstructionMappingKit"]
         ),
+        // 共有コンテンツの親エンティティに変換を毎フレーム適用する RealityKit 用の追加部分
+        .library(
+            name: "SceneReconstructionMappingKitRealityKit",
+            targets: ["SceneReconstructionMappingKitRealityKit"]
+        ),
     ],
     targets: [
         .target(name: "SceneReconstructionMappingKit"),
+        .target(
+            name: "SceneReconstructionMappingKitRealityKit",
+            dependencies: ["SceneReconstructionMappingKit"]
+        ),
         .testTarget(
             name: "SceneReconstructionMappingKitTests",
             dependencies: ["SceneReconstructionMappingKit"]
